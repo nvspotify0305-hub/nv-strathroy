@@ -2610,7 +2610,7 @@ function syncCurrentPeriodRecord(statusOverride=null){
   if(!periodStateReady) return;
   const key = monthKey();
   const rec = ensurePeriodRecord(key, statusOverride || 'open');
-  if(archiveState(rec) || (rec.status === 'closed' && !statusOverride)) return;
+  if(rec.status === 'closed' && (!statusOverride || archiveState(rec))) return;
   rec.label = appSettings.monthLabel || monthLabelFor();
   rec.status = statusOverride || rec.status || 'open';
   rec.snapshot = captureLiveSnapshot();
